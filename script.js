@@ -176,12 +176,25 @@
     over = true;
     stats.played++; stats.streak = 0; save("wn_stats", stats);
     updateSubmit();
-    showModal("😅 Next time!", `Word tha: ${answer.toUpperCase()}`);
+    showModal("😅 Try again!", "Sahi answer ye tha:", answer);
   }
 
-  function showModal(title, text) {
+  function showModal(title, text, reveal) {
     $("#modalTitle").textContent = title;
     $("#modalText").textContent = text;
+    const rv = $("#answerReveal");
+    rv.innerHTML = "";
+    if (reveal) {
+      [...reveal].forEach((ch) => {
+        const t = document.createElement("span");
+        t.className = "tile mini green";
+        t.textContent = ch;
+        rv.appendChild(t);
+      });
+      rv.classList.remove("hidden");
+    } else {
+      rv.classList.add("hidden");
+    }
     $("#stPlayed").textContent = stats.played;
     $("#stWin").textContent = stats.played ? Math.round((stats.wins / stats.played) * 100) + "%" : "0%";
     $("#stStreak").textContent = stats.streak;
