@@ -228,6 +228,9 @@ body {
 }
 .modal-card h2 { margin: 0 0 8px; font-size: 26px; }
 .modal-card p { margin: 6px 0 14px; line-height: 1.5; }
+.reveal { display: flex; justify-content: center; gap: 6px; margin: 4px 0 8px; }
+.reveal.hidden { display: none; }
+.reveal .tile.mini { width: 44px; height: 44px; font-size: 24px; }
 .stats { display: flex; justify-content: space-around; margin: 14px 0 18px; }
 .stats div { display: flex; flex-direction: column; }
 .stats b { font-size: 24px; }
