@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Akshar – 5 Letter Word Game</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <h1 class="brand">Akshar<span>अक्षर</span></h1>
+    <header class="top">
+      <button id="themeBtn" class="icon-btn" aria-label="Toggle theme">🌙</button>
+      <div class="date-chip" id="dateChip"><span class="mon">DEC</span><span class="day">18</span></div>
+      <button id="infoBtn" class="icon-btn info" aria-label="How to play">i</button>
+      <div class="coins"><span id="coinCount">100</span><span class="coin">W</span></div>
+    </header>
+
+    <main>
+      <div id="board" class="board" aria-live="polite"></div>
+    </main>
+
+    <div id="keyboard" class="keyboard"></div>
+
+    <div class="actions">
+      <button id="hintBtn" class="round-btn" title="Hint (20 coins)">💡<small id="hintCost">20</small></button>
+      <button id="submitBtn" class="submit">SUBMIT</button>
+      <button id="newBtn" class="round-btn" title="New random word">🔄</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <div id="modal" class="modal hidden">
+    <div class="modal-card">
+      <h2 id="modalTitle"></h2>
+      <p id="modalText"></p>
+      <div class="stats">
+        <div><b id="stPlayed">0</b><span>Played</span></div>
+        <div><b id="stWin">0%</b><span>Win rate</span></div>
+        <div><b id="stStreak">0</b><span>Streak</span></div>
+        <div><b id="stBest">0</b><span>Best</span></div>
+      </div>
+      <button id="againBtn" class="submit small">Play Again</button>
+      <button id="closeBtn" class="link-btn">Close</button>
+    </div>
+  </div>
+
+  <div id="help" class="modal hidden">
+    <div class="modal-card">
+      <h2>How to play</h2>
+      <p>6 try mein 5 letter ka word guess karo. Har guess ke baad tile ka color batata hai kitna paas ho.</p>
+      <ul class="legend">
+        <li><span class="tile mini green">S</span> Sahi letter, sahi jagah</li>
+        <li><span class="tile mini yellow">T</span> Letter word mein hai, jagah galat</li>
+        <li><span class="tile mini gray">C</span> Letter word mein hai hi nahi</li>
+      </ul>
+      <p>💡 Hint = 20 coins. Jeetne pe coins milte hain (kam tries = zyada coins).</p>
+      <button id="helpClose" class="submit small">Got it</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
